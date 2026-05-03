@@ -28,6 +28,10 @@ volatile uint16_t jcy_voltage;
 volatile uint16_t jcy_status;
 volatile uint16_t jcy_zm_freq;
 volatile uint16_t jcy_zm_avg;
+/* Version & Git info */
+volatile uint16_t jcy_fw_version;    /* 0x3E02: Firmware version (e.g. 0x0200 = v2.0) */
+volatile uint16_t jcy_git_rev;       /* 0x3E03: Git commit short rev */
+volatile uint16_t jcy_build_date;    /* 0x3E04: Build date MMDD */
 
 static void init_registers(void) {
     jcy_ch_count = 1;
@@ -37,12 +41,18 @@ static void init_registers(void) {
     jcy_status = 0x0003;
     jcy_zm_freq = 40;
     jcy_zm_avg = 10;
+    jcy_fw_version = 0x0200;  /* v2.0 */
+    jcy_git_rev = 0x0001;     /* Git rev 1 */
+    jcy_build_date = 0x0503; /* May 03 */
 }
 
 static uint16_t get_reg(uint16_t addr) {
     switch (addr) {
         case 0x3E00: return jcy_ch_count;
         case 0x3E01: return jcy_version;
+        case 0x3E02: return jcy_fw_version;
+        case 0x3E03: return jcy_git_rev;
+        case 0x3E04: return jcy_build_date;
         case 0x3300: return jcy_temp;
         case 0x3340: return jcy_voltage;
         case 0x3380: return jcy_status;
@@ -56,6 +66,9 @@ static void set_reg(uint16_t addr, uint16_t val) {
     switch (addr) {
         case 0x3E00: jcy_ch_count = val; break;
         case 0x3E01: jcy_version = val; break;
+        case 0x3E02: jcy_fw_version = val; break;
+        case 0x3E03: jcy_git_rev = val; break;
+        case 0x3E04: jcy_build_date = val; break;
         case 0x3300: jcy_temp = val; break;
         case 0x3340: jcy_voltage = val; break;
         case 0x3380: jcy_status = val; break;
