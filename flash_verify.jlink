@@ -1,0 +1,16 @@
+SelectEmuBySN 63528769
+si SWD
+speed 4000
+device STM32F103RC
+connect
+halt
+w4 0x40022014 0x081EF2A8
+w4 0x40022010 0x00000081
+sleep 100
+erase
+loadbin /Users/jcy/Projects/jcy8001_simple/firmware.bin 0x08000000
+mem32 0x08000000 8
+mem32 0x08000040 8
+mem32 0x08000080 8
+reg
+qc
